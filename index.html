@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ágora</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F0E4;--card:#FFFBF3;--ink:#1D2B27;--mute:#6B706A;--line:#E4DAC8;--pri:#163832;--onpri:#F6F0E4;
+--H:#B4552D;--G:#235347;--E:#B9851F;--S:#9A4D74;--F:#4A6274;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1D1A;--card:#16282A;--ink:#EEE8DA;--mute:#A0A89F;--line:#2A3D38;--pri:#8EB69B;--onpri:#0B2B26;--H:#E08A62;--G:#8EB69B;--E:#E2B652;--S:#D78DB3;--F:#9DB8CC}}
+:root[data-theme="dark"]{--bg:#0F1D1A;--card:#16282A;--ink:#EEE8DA;--mute:#A0A89F;--line:#2A3D38;--pri:#8EB69B;--onpri:#0B2B26;--H:#E08A62;--G:#8EB69B;--E:#E2B652;--S:#D78DB3;--F:#9DB8CC}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.1rem}p{margin:0 0 .9em;max-width:68ch}
+main{max-width:900px;margin:0 auto;padding:20px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;padding:16px 18px 0}
+.logo{font:700 1.5rem Fraunces,serif;color:var(--pri)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;border:0;color:var(--mute);font:500 .72rem Figtree,sans-serif;padding:6px 8px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px}
+nav button span{font-size:1.3rem;line-height:1}nav button.on{color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent);font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--F);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.hero{background:var(--pri);color:var(--onpri);border:0}.hero h2{font-size:1.6rem}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:999px;padding:11px 22px;font:700 .95rem Figtree,sans-serif;cursor:pointer}
+.hero .btn{background:var(--onpri);color:var(--pri)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.stat b{display:block;font:700 1.8rem Fraunces,serif;color:var(--pri)}.stat small{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 .88rem Figtree,sans-serif;cursor:pointer}
+.chip.on{border-color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.theme{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;border-left-width:6px}
+.theme small{color:var(--mute)}.done{color:var(--G);font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tab{border:0;border-radius:12px;padding:8px 14px;background:var(--card);border:1px solid var(--line);font:700 .88rem Figtree,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tab.on{color:#fff;border-color:transparent}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:18px}
+.ev{position:relative;margin-bottom:18px}.ev:before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.ev b{font:700 1.15rem Fraunces,serif}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt.ok{border-color:var(--G);background:color-mix(in srgb,var(--G) 15%,var(--card))}.opt.no{border-color:var(--H);background:color-mix(in srgb,var(--H) 15%,var(--card))}
+.exp{background:color-mix(in srgb,var(--F) 12%,var(--card));border-radius:12px;padding:10px 14px;margin-top:8px}
+.tag{display:inline-block;background:none;border:1.5px solid var(--pri);color:var(--pri);border-radius:999px;padding:3px 12px;margin:2px 4px 2px 0;font:700 .8rem Figtree,sans-serif;cursor:pointer}
+input[type=search]{width:100%;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:14px}
+.back{background:none;border:0;color:var(--pri);font:700 .95rem Figtree,sans-serif;cursor:pointer;padding:0;margin-bottom:12px}
+.muted{color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .25s ease}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style></head><body>
+<div class="top"><div class="logo">Ágora</div><div class="muted" id="today"></div></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const SUB={H:['História','var(--H)'],G:['Geopolítica','var(--G)'],E:['Economia','var(--E)'],S:['Sociologia','var(--S)'],F:['Filosofia','var(--F)']};
+const BLOCOS=['Poder, guerras e a construção do mundo','Dinheiro, recursos e globalização','Sociedade, cultura e direitos humanos','Meio ambiente, ciência e o futuro','O Brasil conectado ao mundo'];
+const T=`0|O nascimento dos países modernos (Paz de Vestfália)|GHF
+0|A partilha da África e as cicatrizes coloniais|HGE
+0|A Primeira Guerra Mundial e o fim dos impérios|HG
+0|A Segunda Guerra Mundial e o mundo pós-1945|HGF
+0|Guerra Fria: o mundo dividido em dois|GEH
+0|O 11 de Setembro e a era da vigilância|GFS
+0|A guerra na Ucrânia, a OTAN e a nova ordem mundial|GH
+1|A Grande Crise de 1929 e o papel do Estado|EH
+1|Bretton Woods e o poder do dólar|EG
+1|A Crise do Petróleo de 1973|EG
+1|Globalização: a jornada de um celular pelo mundo|ES
+1|A ascensão da China e a rivalidade com os EUA|GE
+1|A Crise de 2008, os BRICS e o Sul Global|EG
+2|A Declaração Universal dos Direitos Humanos|FSH
+2|Crises migratórias e refugiados no século XXI|SG
+2|Soft Power: filmes, músicas e esportes|SG
+2|Primavera Árabe e o poder das redes sociais|SG
+2|Desigualdade global: Norte rico x Sul pobre|SE
+3|A geopolítica do clima, as COPs e a Amazônia|GE
+3|A disputa pela água e pelos minerais do futuro|GE
+3|Inteligência Artificial, Big Techs e soberania digital|GFS
+3|Pandemias na história: da Gripe Espanhola à COVID-19|HS
+4|A construção das fronteiras do Brasil|HG
+4|O Brasil na Guerra Fria e o regime militar|HG
+4|O papel do Brasil no mundo hoje|GE`.split('\n').map((l,i)=>{const[b,t,s]=l.split('|');return{id:i,b:+b,t,s:s.split('')}});
+T[0].full={
+hook:'Em 1648, a Europa estava exausta. Durante 30 anos, católicos e protestantes — e reis querendo mais poder — haviam transformado o continente num campo de batalha. Cidades foram arrasadas e muita gente morreu de guerra, fome e doença. Quando os diplomatas finalmente se sentaram para negociar, criaram uma regra simples e revolucionária: dentro do seu território, cada governante manda, e ninguém de fora decide por ele. Nascia a ideia de soberania, a base de como o mundo se organiza até hoje.',
+lens:{H:'A Guerra dos Trinta Anos (1618–1648) começou como disputa religiosa no Sacro Império e virou luta por poder entre as grandes casas reais da Europa. A paz encerrou o conflito e reconheceu a divisão religiosa como fato.',
+G:'Surge o modelo de Estados com fronteiras definidas, que se reconhecem como iguais perante as regras. É o ponto de partida do estudo das Relações Internacionais e da ideia de equilíbrio de poder.',
+E:'A guerra destruiu comércio e plantações. Depois dela, os Estados passam a organizar impostos, moeda e exércitos permanentes, ganhando força para cobrar e administrar o próprio território.',
+S:'Antes, a lealdade de uma pessoa estava muito ligada à sua religião. Aos poucos, pertencer a um Estado passa a ser parte importante da identidade das pessoas.',
+F:'Pouco depois, Thomas Hobbes (Leviatã, 1651) defendeu que, sem um poder forte, viveríamos numa “guerra de todos contra todos”. Soberania também é uma resposta filosófica ao medo da violência.'},
+tl:[['1517','Lutero divulga suas 95 teses e inicia a Reforma.'],['1555','Paz de Augsburgo: cada príncipe do Império escolhe a religião do seu território.'],['1618','Começa a Guerra dos Trinta Anos.'],['1648','Tratados de Münster e Osnabrück: a Paz de Vestfália.'],['1945','A Carta da ONU reafirma a igualdade soberana dos Estados.'],['Hoje','A ONU tem 193 Estados-membros, todos formalmente iguais.']],
+q:[{p:'O que a Paz de Vestfália consagrou como regra nas relações entre os Estados?',o:['Que a Igreja decide as guerras','A soberania de cada Estado sobre seu território','Que um só império governa a Europa','O fim de todas as fronteiras'],a:1,e:'Cada governante passa a ter autoridade sobre seu território, sem interferência externa. Esse é o princípio da soberania.'},
+{p:'A Guerra dos Trinta Anos teve como causas principais:',o:['Só disputas comerciais com a Ásia','Conflito religioso misturado com disputa de poder entre dinastias','A Revolução Industrial','O colonialismo na África'],a:1,e:'Católicos e protestantes se enfrentavam, mas as grandes casas reais usaram a religião também para ampliar seu poder.'}]};
+const TL=[[1648,'Paz de Vestfália','Nasce a soberania dos Estados.','G'],[1884,'Conferência de Berlim','Potências europeias dividem a África entre si.','H'],[1902,'Rio Branco chefia o Itamaraty','Brasil fecha suas fronteiras por diplomacia.','G',1],[1914,'Primeira Guerra Mundial','Quatro impérios desaparecem até 1918.','H'],[1929,'Crise de 1929','A quebra da bolsa de Nova York abala o mundo.','E'],[1945,'Fim da Segunda Guerra e criação da ONU','O Brasil integra a organização desde o início.','G',1],[1948,'Declaração Universal dos Direitos Humanos','Direitos para todas as pessoas, em qualquer país.','F'],[1964,'Golpe militar no Brasil','O país entra na Guerra Fria em um regime autoritário.','H',1],[1973,'Crise do Petróleo','Energia vira arma política.','E'],[1991,'Fim da União Soviética','Termina a Guerra Fria.','G'],[1992,'ECO-92 no Rio de Janeiro','O Brasil sedia a grande conferência do clima.','G',1],[2001,'Ataques de 11 de Setembro','Segurança e liberdade entram em tensão.','S'],[2008,'Crise financeira global','Países emergentes ganham espaço.','E'],[2009,'Primeira cúpula dos BRICS','O Brasil está entre os fundadores do grupo.','E',1],[2022,'Invasão da Ucrânia','A guerra volta ao centro da Europa.','G']];
+const NEWS=[{t:'Exemplo: país muda regras de importação de semicondutores',o:'Um governo passou a exigir licenças para vender chips a outros países.',w:'Chips estão em celulares, carros e hospitais. Quem controla a produção tem poder sobre quem depende dela.',tags:[10,11]},{t:'Exemplo: conferência do clima termina com novo acordo de financiamento',o:'Países ricos prometeram mais dinheiro para países em desenvolvimento enfrentarem a crise climática.',w:'Define quem paga a conta do clima e afeta o papel do Brasil e da Amazônia nas negociações.',tags:[18,17]}];
+const GL=[['Soberania','Poder de um Estado de governar seu território sem interferência externa.'],['ONU','Organização das Nações Unidas, criada em 1945 para promover paz e cooperação.'],['OTAN','Aliança militar entre países da América do Norte e da Europa, criada em 1949.'],['BRICS','Grupo de países emergentes: Brasil, Rússia, Índia, China e África do Sul, entre outros.'],['Soft power','Capacidade de influenciar outros países pela cultura e pelas ideias, não pela força.'],['Multilateralismo','Decisões tomadas em conjunto por vários países.'],['Sul Global','Termo para países em desenvolvimento, principalmente de África, Ásia e América Latina.'],['Guerra Fria','Disputa entre EUA e URSS (1947–1991), sem confronto direto entre os dois.'],['Imperialismo','Domínio político e econômico de uns países sobre outros.'],['Sanção','Punição econômica ou política aplicada a um país.'],['FMI','Fundo Monetário Internacional: empresta dinheiro a países em crise econômica.'],['Mercosul','Bloco comercial do Cone Sul criado em 1991.']];
+const QQ=[{p:'Qual organização foi criada em 1945 para promover a paz entre os países?',o:['OTAN','ONU','FMI','OMC'],a:1,e:'A ONU nasceu logo após a Segunda Guerra Mundial.'},{p:'O que significa “soft power”?',o:['Poder militar','Influência pela cultura e ideias','Sanção econômica','Aliança de defesa'],a:1,e:'É a influência exercida por atração, como filmes, música e esportes.'}];
+const MUN={regras:['Fale sempre em terceira pessoa: “A delegação do Brasil entende que…”.','Peça a palavra com respeito: “Senhor Presidente, peço a palavra.”','Ponto de ordem: usado para corrigir erro de procedimento.','Moção: proposta para mudar o ritmo do debate, como abrir lista de oradores.','Resolução: documento final com cláusulas preambulares (contexto) e operativas (ações).'],voc:['Reafirmando','Preocupada com','Reconhecendo','Convida','Condena','Solicita'],dos:[{n:'Brasil',g:'República presidencialista e federativa.',a:'Mercosul, BRICS, países da América Latina.',e:'Grande exportador de soja, minérios e petróleo.',p:'Defende multilateralismo, diálogo e não intervenção.'},{n:'China',g:'República Popular, com partido único (PCC).',a:'Parcerias com Rússia e vários países do Sul Global; integra os BRICS.',e:'Segunda maior economia do mundo, grande exportadora industrial.',p:'Membro permanente do Conselho de Segurança, com poder de veto; defende a soberania.'}]};
+const CUR={H:[['Estado moderno e Absolutismo','Do feudalismo aos Estados centralizados, o Mercantilismo e a Paz de Vestfália (1648).'],['Revoluções Burguesas e Iluminismo','Revolução Inglesa, independência dos EUA e Revolução Francesa: nascem os direitos do cidadão.'],['Revolução Industrial','Das oficinas às fábricas, da urbanização à automação e à Inteligência Artificial.'],['Imperialismo e Neocolonialismo','Conferência de Berlim (1884) e as fronteiras artificiais que explicam conflitos atuais.'],['A Era das Catástrofes (1914–1945)','Primeira Guerra, Revolução Russa, Crise de 1929, totalitarismos e Segunda Guerra.'],['Guerra Fria (1947–1991)','Bipolaridade EUA x URSS, Cortina de Ferro, Cuba, Vietnã e ditaduras na América Latina.'],['Descolonização e Terceiro Mundo','Independência da Índia, libertação na África e Conferência de Bandung (1955).'],['O mundo pós-1989','Queda do Muro, fim da URSS, 11 de Setembro, Primavera Árabe e guerras atuais.'],['Brasil no mundo','Era Vargas, política externa independente, ditadura, redemocratização e inserção recente.']],
+G:[['Conceitos base','Território, fronteira, nação, Estado, soberania, hegemonia, hard power e soft power.'],['Distribuição de poder global','Da ordem bipolar ao momento unipolar e à multipolaridade atual.'],['Organizações e alianças','ONU e poder de veto, OTAN, União Europeia, Mercosul, ASEAN, BRICS+ e G20.'],['Energia','Petróleo, gás, OPEP e a transição para energias limpas.'],['Minerais críticos','Lítio, cobalto, níquel e terras raras.'],['Tecnologia e semicondutores','Microchips, Taiwan, 5G e Inteligência Artificial.'],['Água, Amazônia e clima','Bacias transfronteiriças, biodiversidade e COPs.'],['Pontos de estrangulamento marítimos','Ormuz, Bab el-Mandeb, Suez, Malaca e Panamá.'],['Focos de tensão atuais','Israel-Palestina, Irã x Arábia Saudita, Ucrânia, Mar do Sul da China e Sahel.'],['Fronteiras, demografia e migrações','Envelhecimento, explosão demográfica, refugiados, muros e xenofobia.']],
+E:[['Pensamento econômico','Liberalismo (Smith), Marxismo, Keynesianismo e Neoliberalismo.'],['Globalização e cadeias globais','A produção de um smartphone entre vários países e o friend-shoring.'],['Comércio internacional','Balança comercial, protecionismo, livre-comércio e OMC.'],['Sistema financeiro global','Dólar, FMI, Banco Mundial e Banco do BRICS.'],['Câmbio, juros e inflação','Como os juros dos EUA afetam o Real e os preços no Brasil.'],['Desenvolvimento e desigualdade','PIB, IDH, Gini, dívida externa e Norte x Sul Global.']],
+S:[['Cultura e globalização','Indústria Cultural, imperialismo cultural e hibridismo.'],['Trabalho no século XXI','Do fordismo ao toyotismo e à uberização.'],['Cidadania e direitos humanos','Direitos civis, políticos e sociais; migrante, refugiado e apátrida.'],['Movimentos sociais','Feminismo, antirracismo, indígenas, LGBTQIA+, ativismo ambiental e ciberativismo.'],['Estratificação e desigualdade','Mobilidade social, racismo estrutural, gênero e racismo ambiental.'],['Mídia, informação e pós-verdade','Algoritmos, bolhas, polarização e desinformação.']],
+F:[['Maquiavel e o Realismo','A ética política, virtù e fortuna.'],['Hobbes','Estado de natureza e o Estado forte; por que países desconfiam uns dos outros.'],['Locke e Rousseau','Direitos naturais, consentimento, vontade geral e soberania popular.'],['Kant e a paz perpétua','Repúblicas, comércio e federação de Estados: a base do Liberalismo e da ONU.'],['Ética: utilitarismo e dever','O maior bem para o maior número ou deveres absolutos?'],['Guerra justa','Quando a guerra é aceitável e os limites do Direito Humanitário.'],['Arendt e Foucault','Banalidade do mal, direito a ter direitos, biopolítica e vigilância.'],['Bauman e Byung-Chul Han','Modernidade líquida, medo do outro e sociedade do cansaço.'],['Pensamento pós-colonial','Fanon, Said e Mbembe questionam a visão eurocêntrica.'],['Ética ambiental e tecnológica','Responsabilidade com gerações futuras (Hans Jonas) e dilemas da IA.']]};
+const ANO=[[1,2,3,8,23],[4,5,9,10,14,22,24],[6,7,11,12,13,15,16,17,18,19,20,21,25]];T.forEach(t=>t.a=ANO.findIndex(a=>a.includes(t.id+1))+1);
+let S={v:'home',f:null,t:null,lens:'H',sf:'',br:false,q:'',g:'b'};
+let P={done:[],ok:0,days:[],qa:{},cur:{}};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem('agora')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('agora',JSON.stringify(P))}catch(e){}}
+const day=new Date().toISOString().slice(0,10);
+if(!P.days.includes(day)){P.days.push(day);save()}
+function streak(){let n=0,d=new Date();while(P.days.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+const $=s=>document.querySelector(s),app=$('#app');
+$('#today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const NAV=[['home','🏠','Início'],['trilhas','🧭','Trilhas'],['cur','📚','Currículo'],['tl','⏳','Tempo'],['gl','🔎','Glossário']];
+function go(v,x){S.v=v;if(x!==undefined)S.t=x;render();scrollTo(0,0)}
+function chips(){return Object.entries(SUB).map(([k,[n,c]])=>`<button class="chip ${S.f===k?'on':''}" data-f="${k}" style="color:${c}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('')}
+function quizHTML(qs,key){return qs.map((q,i)=>`<div class="card" data-k="${key}-${i}"><h3>${q.p}</h3>${q.o.map((o,j)=>`<button class="opt" data-q="${key}" data-i="${i}" data-j="${j}">${o}</button>`).join('')}<div class="exp" hidden></div></div>`).join('')}
+function render(){
+ $('#nav').innerHTML=NAV.map(([k,i,n])=>`<button class="${S.v===k||(k==='trilhas'&&S.v==='theme')?'on':''}" data-nav="${k}"><span>${i}</span>${n}</button>`).join('');
+ let h='';
+ if(S.v==='home'){const last=T.find(t=>!P.done.includes(t.id))||T[0];const q=QQ[new Date().getDate()%2];
+  h=`<div class="card hero"><h1>Bem-vindo à Ágora</h1><p>Uma plataforma para estudantes do Ensino Médio entenderem como o mundo funciona, conectando História, Geopolítica, Economia, Sociologia e Filosofia.</p><button class="btn" data-th="${last.id}">Continuar estudando</button></div>
+  <div class="stats"><div class="stat"><b>${P.done.length}</b><small>lições</small></div><div class="stat"><b>${P.ok}</b><small>acertos</small></div><div class="stat"><b>${streak()}</b><small>dias seguidos</small></div></div>
+  
+  <h2>Quiz rápido</h2>${quizHTML([q],'qz')}`}
+ if(S.v==='trilhas'){const L=T.filter(t=>!S.f||t.s.includes(S.f));
+  h=`<h1>Trilhas de estudo</h1><p class="muted">Organize por ano escolar ou por grande tema, e filtre por matéria. Por enquanto, o primeiro tema está completo.</p><div class="chips"><button class="chip ${S.g!=='a'?'on':''}" data-g="b">Por grande tema</button><button class="chip ${S.g==='a'?'on':''}" data-g="a">Por ano do ensino médio</button></div><div class="chips"><button class="chip ${!S.f?'on':''}" data-f="">Todas</button>${chips()}</div>`+
+  (S.g==='a'?['1º ano do ensino médio','2º ano do ensino médio','3º ano do ensino médio']:BLOCOS).map((b,bi)=>{const l=L.filter(t=>S.g==='a'?t.a===bi+1:t.b===bi);return l.length?`<h2>${b}</h2><div class="grid">${l.map(t=>`<button class="card theme" data-th="${t.id}" style="border-left-color:${SUB[t.s[0]][1]}"><b>${t.id+1}. ${t.t}</b><br>${t.s.map(s=>`<small style="color:${SUB[s][1]}"><span class="dot" style="background:${SUB[s][1]}"></span>${SUB[s][0]}</small>`).join(' ')}${P.done.includes(t.id)?' <span class="done">✓ concluída</span>':''}${t.full?'':'<br><small>Conteúdo em preparo</small>'}</button>`).join('')}</div>`:''}).join('')}
+ if(S.v==='theme'){const t=T[S.t],F=t.full;h=`<button class="back" data-nav="trilhas">← Voltar às trilhas</button><h1>${t.t}</h1>`;
+  if(!F)h+=`<div class="card"><p>Este tema já está cadastrado na trilha “${BLOCOS[t.b]}”. O conteúdo completo (história, 5 lentes, linha do tempo e quiz) será adicionado nas próximas etapas.</p></div>`;
+  else{h+=`<div class="card"><h2>A história</h2><p>${F.hook}</p></div><h2>As 5 lentes</h2><div class="tabs">${t.s.concat(Object.keys(SUB).filter(k=>!t.s.includes(k))).map(k=>`<button class="tab ${S.lens===k?'on':''}" data-lens="${k}" style="${S.lens===k?'background:'+SUB[k][1]:'color:'+SUB[k][1]}">${SUB[k][0]}</button>`).join('')}</div><div class="card" style="border-left:6px solid ${SUB[S.lens][1]}"><p>${F.lens[S.lens]}</p></div>
+  <h2>Linha do tempo</h2><div class="tl">${F.tl.map(([y,x])=>`<div class="ev" style="--c:${SUB[t.s[0]][1]}"><b>${y}</b><p>${x}</p></div>`).join('')}</div><h2>Quiz de fixação</h2>${quizHTML(F.q,'t'+t.id)}
+  <button class="btn" data-done="${t.id}">${P.done.includes(t.id)?'✓ Lição concluída':'Marcar como concluída'}</button>`}}
+ if(S.v==='cur'){const n=Object.keys(P.cur).length,tot=Object.values(CUR).reduce((a,c)=>a+c.length,0);h=`<h1>Currículo</h1><p class="muted">Tudo o que a Ágora vai ensinar, por matéria. Marque o que você já estudou: ${n} de ${tot}.</p>`+Object.entries(CUR).map(([k,l])=>`<details class="card" style="border-left:6px solid ${SUB[k][1]}"><summary><h2 style="display:inline;color:${SUB[k][1]}">${SUB[k][0]}</h2> <small class="muted">${l.filter(x=>P.cur[k+x[0]]).length}/${l.length}</small></summary>${l.map(x=>`<label style="display:flex;gap:10px;margin:12px 0"><input type="checkbox" data-c="${k}${x[0]}" ${P.cur[k+x[0]]?'checked':''}><span><b>${x[0]}</b><br><span class="muted">${x[1]}</span></span></label>`).join('')}</details>`).join('')}
+ if(S.v==='tl'){h=`<h1>Linha do tempo</h1><div class="chips"><button class="chip ${!S.f&&!S.br?'on':''}" data-f="" data-br="0">Tudo</button>${chips()}<button class="chip ${S.br?'on':''}" data-br="1">🇧🇷 Brasil</button></div><div class="tl">${TL.filter(e=>(!S.f||e[3]===S.f)&&(!S.br||e[4])).map(e=>`<div class="ev" style="--c:${SUB[e[3]][1]}"><b>${e[0]}</b> ${e[4]?'🇧🇷':''}<h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('')}</div>`}
+ if(S.v==='news')h=`<h1>Notícias sem juridiquês</h1><p class="muted">Exemplos ilustrativos do formato. O feed real será ligado depois.</p>`+NEWS.map(n=>`<div class="card"><h3>${n.t}</h3><p><b>O que aconteceu?</b> ${n.o}</p><p><b>Por que isso importa?</b> ${n.w}</p>${n.tags.map(i=>`<button class="tag" data-th="${i}">${T[i].t.split(':')[0]}</button>`).join('')}</div>`).join('');
+ if(S.v==='mun')h=`<h1>Kit Simulações da ONU</h1><div class="card"><h2>Regras de ouro</h2>${MUN.regras.map(r=>`<p>• ${r}</p>`).join('')}</div><div class="card"><h2>Vocabulário formal</h2>${MUN.voc.map(v=>`<span class="tag">${v}</span>`).join('')}</div><h2>Dossiês</h2><div class="grid">${MUN.dos.map(d=>`<div class="card"><h3>${d.n}</h3><p><b>Governo:</b> ${d.g}</p><p><b>Aliados:</b> ${d.a}</p><p><b>Economia:</b> ${d.e}</p><p><b>Posição:</b> ${d.p}</p></div>`).join('')}</div>`;
+ if(S.v==='gl'){h=`<h1>Glossário</h1><input type="search" id="gs" placeholder="Buscar termo ou sigla" value="${S.q}" aria-label="Buscar no glossário"><div id="gl"></div>`}
+ app.innerHTML=`<div class="view">${h}</div>`;
+ if(S.v==='gl')fillGl();
+}
+function fillGl(){const q=S.q.toLowerCase();$('#gl').innerHTML=GL.filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<div class="card"><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join('')||'<p class="muted">Nenhum termo encontrado. Tente outra palavra.</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.g){S.g=d.g;return render()}
+ if(d.nav)return go(d.nav);
+ if(d.th!==undefined){S.lens=T[+d.th].s[0];return go('theme',+d.th)}
+ if(d.f!==undefined||d.br!==undefined){if(d.f!==undefined)S.f=(S.f===d.f?null:d.f)||null;if(d.br!==undefined)S.br=d.br==='1'?!S.br:false;return render()}
+ if(d.lens){S.lens=d.lens;return render()}
+ if(d.done!==undefined){const i=+d.done;if(!P.done.includes(i))P.done.push(i);save();return render()}
+ if(d.q){const key=d.q,qs=key==='qz'?[QQ[new Date().getDate()%2]]:T[+key.slice(1)].full.q,q=qs[+d.i],card=b.closest('.card');
+  if(card.dataset.locked)return;card.dataset.locked=1;const ok=+d.j===q.a;
+  card.querySelectorAll('.opt').forEach((o,j)=>{if(j===q.a)o.classList.add('ok');else if(o===b)o.classList.add('no')});
+  const ex=card.querySelector('.exp');ex.hidden=false;ex.textContent=(ok?'Correto! ':'Quase. ')+q.e;
+  const k=key+'-'+d.i;if(ok&&!P.qa[k]){P.qa[k]=1;P.ok++;save()}}
+});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){if(e.target.checked)P.cur[c]=1;else delete P.cur[c];save()}});
+document.addEventListener('input',e=>{if(e.target.id==='gs'){S.q=e.target.value;fillGl()}});
+render();
+</script></body></html>
